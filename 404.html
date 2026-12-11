@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="es"><head><title>Administración de Gastos — Bot de Telegram</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta property="og:title" content="Administración de Gastos — Bot de Telegram"><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;min-height:900px;overflow-x:hidden;font-family:Inter,sans-serif;display:flex;align-items:center;gap:80px;padding:0 110px;
+  background:radial-gradient(80% 90% at 85% 15%,#1d3a5c 0%,#14243a 45%,#0d1522 100%);color:#fff}
+.copy{width:470px}
+.copy small{font-size:15px;font-weight:600;color:#5fb8ff;letter-spacing:.08em;text-transform:uppercase}
+.copy h1{font-size:56px;line-height:1.02;letter-spacing:-2px;margin:14px 0 18px}
+.copy p{font-size:19px;color:#b3c2d6;line-height:1.5}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.pills span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:rgba(95,184,255,.1);color:#9fd3ff;border:1px solid rgba(95,184,255,.3)}
+.phone{width:400px;height:800px;border-radius:56px;background:#05070b;padding:12px;box-shadow:0 50px 90px -30px #000}
+.scr{width:100%;height:100%;border-radius:46px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  background:#0e1621 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='10' cy='10' r='1.2' fill='%23ffffff10'/%3E%3Ccircle cx='40' cy='35' r='1' fill='%23ffffff0c'/%3E%3C/svg%3E")}
+.top{background:#17212b;padding:46px 16px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #0b1118}
+.top .back{color:#5fb8ff;font-size:24px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#16a085);display:grid;place-items:center;font-weight:800;font-size:15px}
+.top b{display:block;font-size:16px}.top span{font-size:12.5px;color:#7f91a4}
+.chat{flex:1;min-height:0;overflow:hidden;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.msg{max-width:82%;min-width:92px;padding:8px 12px 18px;border-radius:16px;font-size:14px;line-height:1.42;position:relative;white-space:pre-line}
+.msg time{position:absolute;right:10px;bottom:4px;font-size:10.5px;color:#8fa3b8}
+.in{background:#182533;align-self:flex-start;border-bottom-left-radius:5px}
+.out{background:#2b5278;align-self:flex-end;border-bottom-right-radius:5px}
+.out time{color:#a8c8e8}
+em{color:#9fb3c8}
+.bar{background:#17212b;padding:10px 14px 30px;display:flex;align-items:center;gap:10px}
+.bar div{flex:1;background:#0e1621;border-radius:20px;padding:10px 14px;font-size:14px;color:#6d8196}
+.bar span{width:38px;height:38px;border-radius:50%;background:#5fb8ff;display:grid;place-items:center;color:#0e1621;font-weight:800}
+</style></head><body>
+<div class="copy">
+  <small>Bot de Telegram · IA</small>
+  <h1>Administración de Gastos</h1>
+  <p>Le escribís al bot como a una persona ("gasté 59 mil en el súper") y la IA entiende el monto, la categoría y la fecha. Registra los gastos del hogar y arma resúmenes por mes.</p>
+  <div class="pills"><span>Node.js</span><span>MySQL</span><span>OpenAI / Gemini</span><span>Telegram Bot API</span></div>
+</div>
+<div class="phone"><div class="scr">
+  <div class="top"><span class="back">‹</span><div class="avatar">$</div><div><b>Gastos del Hogar</b><span>bot</span></div></div>
+  <div class="chat">
+    <div class="msg out">gasté 59 mil en el súper ayer<time>20:14 ✓✓</time></div>
+    <div class="msg in"><b>📋 Revisá antes de guardar</b>
+
+💰 $59.000
+📂 Supermercado
+📅 Ayer
+👥 Compartido
+
+Respondé <b>sí</b> para guardar, o corregime:
+<em>"es salud" · "son 65k" · "no" para cancelar</em><time>20:14</time></div>
+    <div class="msg out">sí<time>20:15 ✓✓</time></div>
+    <div class="msg in">✅ <b>Carolina</b>, registré:
+💰 $59.000 — Compras del súper (compartido 🤝)
+📂 Supermercado<time>20:15</time></div>
+    <div class="msg out">/resumen<time>20:16 ✓✓</time></div>
+    <div class="msg in"><b>📊 Resumen 12/2026</b>
+
+<b>Total del hogar:</b> $412.300
+
+<b>Por categoría:</b>
+🛒 Supermercado — $186.400
+🏠 Servicios — $98.700
+💊 Salud — $73.000<time>20:16</time></div>
+  </div>
+  <div class="bar"><div>Mensaje</div><span>➤</span></div>
+</div></div>
+<script>
+/* La maqueta está diseñada a 1440x900: se escala para que entre en cualquier pantalla */
+(function(){function ajustar(){var cw=document.documentElement.clientWidth;var b=document.body;var apilar=cw<820;b.style.width=apilar?"760px":"";b.style.flexDirection=apilar?"column":"";b.style.padding=apilar?"60px 40px 140px":"";b.style.gap=apilar?"44px":"";b.style.alignItems=apilar?"flex-start":"";var base=apilar?760:1440;var z=Math.min(cw/base,1);b.style.zoom=z;document.documentElement.style.background=getComputedStyle(document.body).backgroundColor;}
+addEventListener('resize',ajustar);ajustar();})();
+</script>
+<div style="position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:99999;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:12px;background:rgba(15,14,20,.92);color:#e9e6f2;font:500 13px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);zoom:1" id="cartel-demo">
+<span>Bot de Telegram: esta página muestra una conversación real</span>
+<a href="https://github.com/carolinalobo-dev/AdministraciondeGastos" style="color:#7ee0c3;font-weight:600;text-decoration:none">Ver el código →</a>
+<a href="https://carolinalobo-dev.github.io/#proyectos" style="color:#b9a7ff;font-weight:600;text-decoration:none">Portfolio de Carolina Lobo →</a></div>
+<script>(function(){var c=document.getElementById('cartel-demo');function f(){var cw=document.documentElement.clientWidth;c.style.zoom=1/Math.min(cw/(cw<820?760:1440),1);}addEventListener('resize',f);f();})();</script></body></html>
